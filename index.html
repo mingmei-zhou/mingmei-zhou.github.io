@@ -79,7 +79,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px 20px;
     }
 
     .site-brand {
@@ -101,18 +101,20 @@
       gap: 18px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      margin-left: auto;
     }
 
     .site-nav a {
       font-size: 0.85rem;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     .site-nav a:hover {
       color: var(--ink);
     }
 
-    .site-nav .lang-switch {
+    .lang-switch {
       color: var(--accent);
       font-weight: 500;
       padding: 2px 10px;
@@ -120,9 +122,10 @@
       border-radius: 999px;
       font-size: 0.8125rem;
       line-height: 1.6;
+      white-space: nowrap;
     }
 
-    .site-nav .lang-switch:hover {
+    .lang-switch:hover {
       background: var(--accent);
       color: var(--bg-paper);
       border-color: var(--accent);
@@ -488,15 +491,36 @@
     /* ===== Responsive ===== */
     @media (max-width: 720px) {
       .site-header__inner {
-        padding: 12px 20px;
+        padding: 10px 20px 8px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
       }
 
       .site-nav {
-        gap: 12px;
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--rule);
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 18px;
       }
 
-      .site-nav a:not(.lang-switch) {
+      .site-nav::-webkit-scrollbar {
         display: none;
+      }
+
+      .site-nav a {
+        font-size: 0.85rem;
+        padding: 2px 0;
+      }
+
+      .editorial-section {
+        scroll-margin-top: 100px;
       }
 
       .page-shell {
@@ -560,8 +584,8 @@
         <a href="#awards">Awards</a>
         <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
-        <a class="lang-switch" href="./zh.html" hreflang="zh-CN">中文</a>
       </nav>
+      <a class="lang-switch" href="./zh.html" hreflang="zh-CN">中文</a>
     </div>
   </header>
 
